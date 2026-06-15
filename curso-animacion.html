@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos de Animación UI - Aethelis Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <p class="eyebrow">Aethelis Academy</p>
+        <h1>Fundamentos de Animación UI</h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel project-hero">
+      <div class="project-content">
+        <p class="eyebrow">Curso por escrito</p>
+        <h2>Domina el movimiento en interfaces digitales.</h2>
+        <p class="project-subtitle">Aprende a crear animaciones funcionales que mejoran la experiencia sin robar atención.</p>
+        <p>Este mini curso guía tu comprensión de los principios de animación UI, desde la elección de easing hasta el equilibrio entre información y estética.</p>
+      </div>
+    </section>
+
+    <section class="panel course-page">
+      <div class="course-lesson">
+        <h3>Lección 1: Principios del movimiento útil</h3>
+        <p>La animación UI debe reforzar la comunicación visual, no distraer. Empieza por definir el propósito de cada movimiento: indicar jerarquía, proporcionar feedback o guiar la atención. Los easings suaves, como cubic-bezier(0.4,0,0.2,1), son ideales para transiciones de interfaz, ya que producen sensaciones naturales y no saturan al usuario.</p>
+        <img class="lesson-image" src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=1200&q=80" alt="Animación UI abstracta" />
+      </div>
+
+      <div class="course-lesson">
+        <h3>Lección 2: Microinteracciones de retroalimentación</h3>
+        <p>Las microinteracciones son pequeñas animaciones que responden a la acción del usuario. Ejemplos clave: botones que cambian de escala, sombras que aparecen sutilmente o transiciones de estado de carga. La clave es mantener la animación breve y predecible, de modo que el usuario perciba instantáneamente la confirmación de su acción.</p>
+        <img class="lesson-image" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&q=80" alt="Interfaz con microinteracciones" />
+      </div>
+
+      <div class="course-lesson">
+        <h3>Lección 3: Rendimiento y coherencia</h3>
+        <p>Diseñar animaciones para la web exige considerar el rendimiento. Prefiere transformaciones de GPU-friendly como translate y opacity. Crea un sistema de animación coherente con tiempos y easing compartidos para que todas las interacciones se sientan parte de la misma familia visual.</p>
+        <img class="lesson-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=80" alt="Esquema de diseño digital" />
+      </div>
+    </section>
+
+    <section class="panel project-nav">
+      <a href="index.html" class="btn primary-btn">← Volver al Inicio</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

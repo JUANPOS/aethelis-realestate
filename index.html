@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agencia de Diseño Digital Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <p class="eyebrow">Agencia premium</p>
+        <h1>Aethelis Digital — Diseño que trasciende.</h1>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#services">Servicios</a>
+    <a href="#portfolio">Portafolio</a>
+    <a href="#academy">Academy</a>
+    <a href="#about">Acerca de</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+    <section class="hero panel" id="hero">
+      <div class="hero-content">
+        <p class="subtitle">Experiencia + Estrategia + Excelencia</p>
+        <h2>Transformamos marcas mediante diseño digital inmersivo.</h2>
+        <p class="hero-text">En Aethelis Digital, creamos soluciones visuales que combinan arquitectura de información, movimiento fluido y psicología del usuario. Cada proyecto es un ecosistema de interacción única que conecta emocionalmente con tu audiencia.</p>
+        <div class="hero-actions">
+          <a class="btn primary-btn" href="#portfolio">Ver portafolio</a>
+          <a class="btn secondary-btn" href="#contacto">Comenzar proyecto</a>
+        </div>
+      </div>
+      <div class="hero-graphic">
+        <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80" alt="Interfaz de diseño digital interactivo" class="hero-image" />
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+    </section>
+
+    <section class="panel services" id="services">
+      <div class="panel-heading">
+        <p class="eyebrow">Servicios Especializados</p>
+        <h3>Soluciones de diseño digital para marcas que buscan trascendencia.</h3>
+      </div>
+      <div class="service-grid">
+        <article class="card">
+          <h4>Desarrollo Inmersivo</h4>
+          <p>Creamos plataformas digitales interactivas que desafían los límites del diseño tradicional. Utilizamos web technologies avanzadas, animaciones 3D sutiles y experiencias de scroll revolucionarias para envolver al usuario en narrativas visuales profundas. Desde interfaces generativas hasta sistemas de navegación no-lineales, cada elemento está diseñado para maximizar el engagement y la retención.</p>
+        </article>
+        <article class="card">
+          <h4>Identidad de Marca Minimalista</h4>
+          <p>La esencia de una marca reside en la claridad. Desarrollamos sistemas visuales sofisticados que comunican poder a través de la simplicidad: tipografía estratégica, paletas cromáticas psicológicas, y sistemas de iconografía orgánica. Nuestro enfoque deconstruye la complejidad visual en su forma más pura, creando identidades atemporales que evolucionan con tu negocio sin perder coherencia.</p>
+        </article>
+        <article class="card">
+          <h4>Estrategia UX/UI No-Linear</h4>
+          <p>Rechazamos el diseño lineal convencional. Trabajamos con arquitecturas de información ramificadas, flujos de usuario adaptativos y sistemas de decisión contextual. Cada interacción es una oportunidad para sorprender. Implementamos patrones de microinteracciones, feedback visual anticipatorio y diseño gestual intuitivo que convierte a usuarios en exploradores entusiastas de tu producto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel portfolio" id="portfolio">
+      <div class="panel-heading">
+        <p class="eyebrow">Portafolio Destacado</p>
+        <h3>Casos de éxito que redefinieron experiencias digitales.</h3>
+      </div>
+      <div class="portfolio-grid">
+        <article class="portfolio-card">
+          <div class="portfolio-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1535720539519-172f7aa3b93b?w=800&q=80" alt="Neo-Metropolis Platform" class="portfolio-image" />
+          </div>
+          <div class="portfolio-header">
+            <span class="label">Fintech / SaaS</span>
+            <h4>Neo-Metropolis Platform</h4>
+          </div>
+          <p class="portfolio-description">Plataforma de gestión financiera descentralizada con interfaz adaptativa basada en comportamiento del usuario. Implementamos un sistema de visualización de datos en tiempo real con animaciones suaves, reduciendo la curva de aprendizaje en 60%.</p>
+          <a class="portfolio-link" href="proyecto-neometropolis.html">Ver caso completo →</a>
+        </article>
+        <article class="portfolio-card">          <div class="portfolio-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="Vortex Brand Identity" class="portfolio-image" />
+          </div>          <div class="portfolio-header">
+            <span class="label">Branding</span>
+            <h4>Vortex Brand Identity</h4>
+          </div>
+          <p class="portfolio-description">Identidad visual revolucionaria para agencia creativa de vanguardia. Sistema de branding dinámico con elementos generativos que se adaptan al contexto. Incluye guidelines de movimiento, paletas contextúales y aplicaciones cross-platform.</p>
+          <a class="portfolio-link" href="proyecto-vortex.html">Ver caso completo →</a>
+        </article>
+        <article class="portfolio-card">
+          <div class="portfolio-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=800&q=80" alt="Ethereal Luxury Commerce" class="portfolio-image" />
+          </div>
+          <div class="portfolio-header">
+            <span class="label">E-commerce</span>
+            <h4>Ethereal Luxury Commerce</h4>
+          </div>
+          <p class="portfolio-description">Plataforma de lujo premium con experiencia de compra inmersiva. Diseño gallery-first con scroll interactivo, visualización 3D de productos y checkout minimalista. Incrementamos conversión en 45% y AOV en 52%.</p>
+          <a class="portfolio-link" href="proyecto-ethereal.html">Ver caso completo →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel academy" id="academy">
+      <div class="panel-heading">
+        <p class="eyebrow">Academy</p>
+        <h3>Aprende con nosotros: cursos breves de diseño digital de alto impacto.</h3>
+      </div>
+      <div class="course-grid">
+        <article class="course-card">
+          <h4>Fundamentos de Animación UI</h4>
+          <p class="course-description">Explora los principios esenciales para crear microinteracciones fluidas y transiciones sutiles que elevan la experiencia del usuario. Aprende a diseñar animaciones que refuercen la jerarquía visual sin sacrificar rendimiento.</p>
+          <a class="btn secondary-btn course-btn" href="curso-animacion.html">Iniciar Curso</a>
+        </article>
+        <article class="course-card">
+          <h4>Estrategias de Diseño Minimalista</h4>
+          <p class="course-description">Descubre cómo simplificar interfaces complejas con una estética sobria y potente. Este curso cubre la composición, el uso del espacio negativo y el diseño de sistemas visuales consistentes para marcas modernas.</p>
+          <a class="btn secondary-btn course-btn" href="curso-minimalismo.html">Iniciar Curso</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel about" id="about">
+      <div class="about-content">
+        <p class="eyebrow">Acerca de Aethelis</p>
+        <h3>Un colectivo de creadores obsesionados con la excelencia digital.</h3>
+        <p>Fundada en 2018, Aethelis Digital es una boutique de diseño especializada en transformar marcas visionarias en experiencias digitales memorables. Nuestro equipo multidisciplinario combina expertise en diseño estratégico, desarrollo frontend avanzado, y psicología cognitiva para crear soluciones que trascienden lo visual.</p>
+        <p>Trabajamos con empresas Fortune 500, startups de tech y marcas de lujo que entienden que el diseño no es decoración, es estrategia.</p>
+      </div>
+    </section>
+
+    <section class="panel contact" id="contacto">
+      <div>
+        <p class="eyebrow">Empecemos Algo Excepcional</p>
+        <h3>¿Tu marca está lista para trascender?</h3>
+        <p>Contáctanos para una consulta estratégica gratuita. Discutiremos tu visión, desafíos únicos y cómo Aethelis puede amplificar tu presencia digital.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn primary-btn" href="mailto:hola@aethelis.digital">Inicia conversación</a>
+        <a class="btn secondary-btn" href="servicios-detalle.html">Conocer nuestro proceso</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
