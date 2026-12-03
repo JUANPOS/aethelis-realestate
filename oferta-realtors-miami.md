@@ -19,7 +19,7 @@ Correos en frío para agentes inmobiliarios de Miami. Los correos van en inglés
 - **CTA (pregunta suave):** *Mind if I send over a quick 60-second walkthrough of how one of your current listings could look?*
 - **Nombre / cargo:** Juan José Posada, Web Designer
 - **Teléfono:** +57 304 247 1020 (WhatsApp)
-- **Dirección física (obligatoria por CAN-SPAM):** `[COMPLETAR: dirección postal real]`. Puede ser tu dirección comercial, un PO Box o un buzón comercial registrado.
+- **Dirección física (obligatoria por CAN-SPAM):** Calle 192 # 11A-51, Bogotá D. C., Colombia.
 - **Ejemplos de trabajo para el 2.º correo (no el 1.º):**
   - **Mi propia web, como ejemplo de cómo llegaría a ser la suya:** `[COMPLETAR: enlace de Netlify o tu dominio]`
   - **Seis ejemplos dentro de esa web**, con marcas ficticias. Cada uno compara una web típica con mi propuesta; uno es un proyecto residencial frente al mar.
@@ -51,7 +51,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-[Physical mailing address]
+Calle 192 #11A-51, Bogotá, Colombia
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -71,7 +71,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-[Physical mailing address]
+Calle 192 #11A-51, Bogotá, Colombia
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -91,7 +91,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-[Physical mailing address]
+Calle 192 #11A-51, Bogotá, Colombia
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -113,7 +113,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-[Physical mailing address]
+Calle 192 #11A-51, Bogotá, Colombia
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -141,9 +141,7 @@ If you'd rather not hear from me again, just reply "unsubscribe" and I won't fol
 
 ## Pendientes antes de enviar
 
-- [ ] Dirección postal real para la firma.
 - [ ] Enlace de la web publicada (Netlify o dominio propio).
-- [ ] Ciudad y dirección en las páginas legales de la web (`privacidad.html` y `aviso-legal.html`).
 - [ ] Confirmar los compromisos que la web publica, o pedir que se cambien:
   - horario de atención de lunes a viernes, de 8:00 a. m. a 6:00 p. m.
   - pago 50 % al iniciar y 50 % al lanzar
