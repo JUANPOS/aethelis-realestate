@@ -19,7 +19,7 @@ Correos en frío para agentes inmobiliarios de Miami. Los correos van en inglés
 - **CTA (pregunta suave):** *Mind if I send over a quick 60-second walkthrough of how one of your current listings could look?*
 - **Nombre / cargo:** Juan José Posada, Web Designer
 - **Teléfono:** +57 304 247 1020 (WhatsApp)
-- **Dirección física (obligatoria por CAN-SPAM):** Calle 192 # 11A-51, Bogotá D. C., Colombia.
+- **Dirección física (obligatoria por CAN-SPAM):** `[Dirección postal válida: ver punto 4 de "Cómo hacerlo legal"]`. En la web basta con Bogotá D. C., código postal 110141, pero en los correos un código postal solo no cumple.
 - **Ejemplos de trabajo para el 2.º correo (no el 1.º):**
   - **Mi propia web, como ejemplo de cómo llegaría a ser la suya:** `[COMPLETAR: enlace de Netlify o tu dominio]`
   - **Seis ejemplos dentro de esa web**, con marcas ficticias. Cada uno compara una web típica con mi propuesta; uno es un proyecto residencial frente al mar.
@@ -51,7 +51,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-Calle 192 #11A-51, Bogotá, Colombia
+[Dirección postal válida: ver punto 4 de "Cómo hacerlo legal"]
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -71,7 +71,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-Calle 192 #11A-51, Bogotá, Colombia
+[Dirección postal válida: ver punto 4 de "Cómo hacerlo legal"]
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -91,7 +91,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-Calle 192 #11A-51, Bogotá, Colombia
+[Dirección postal válida: ver punto 4 de "Cómo hacerlo legal"]
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -113,7 +113,7 @@ Best,
 Juan José Posada
 Web Designer
 +57 304 247 1020 (WhatsApp)
-Calle 192 #11A-51, Bogotá, Colombia
+[Dirección postal válida: ver punto 4 de "Cómo hacerlo legal"]
 
 If you'd rather not hear from me again, just reply "unsubscribe" and I won't follow up.
 ```
@@ -123,7 +123,9 @@ If you'd rather not hear from me again, just reply "unsubscribe" and I won't fol
 1. **Remitente real.** El nombre y el correo del remitente tienen que ser tuyos. Nada de nombres de empresa inventados.
 2. **Asunto honesto.** Tiene que corresponder al contenido. Usa "re:" solo si de verdad respondes en el mismo hilo.
 3. **Que se note que es comercial.** El correo debe dejar claro que estás ofreciendo un servicio; estas plantillas lo hacen.
-4. **Dirección postal válida** en cada correo.
+4. **Dirección postal válida** en cada correo. Un código postal solo no basta: tiene que ser una dirección donde te llegue correo. Para no mostrar tu casa tienes dos opciones:
+   - **Un buzón virtual en Estados Unidos**, por ejemplo en Miami. Se contrata en línea con pago mensual; es la opción más clara para CAN-SPAM y además te da presencia local.
+   - **Un apartado postal de 4-72 en Bogotá.** Es más barato, pero la norma menciona los buzones registrados en Estados Unidos, así que es menos seguro.
 5. **Forma de darse de baja** en cada correo; aquí es responder "unsubscribe".
    - Debe funcionar al menos 30 días después del envío.
    - Hay que cumplirla en máximo 10 días hábiles.
@@ -141,6 +143,7 @@ If you'd rather not hear from me again, just reply "unsubscribe" and I won't fol
 
 ## Pendientes antes de enviar
 
+- [ ] Dirección postal válida para la firma: buzón virtual en Estados Unidos o apartado postal (punto 4 de "Cómo hacerlo legal").
 - [ ] Enlace de la web publicada (Netlify o dominio propio).
 - [ ] Confirmar los compromisos que la web publica, o pedir que se cambien:
   - horario de atención de lunes a viernes, de 8:00 a. m. a 6:00 p. m.
