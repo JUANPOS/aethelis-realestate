@@ -515,7 +515,12 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 .cq-name { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 4px; }
 .cq-name b { font-size: var(--t-body); font-weight: 600; }
 .cq-name span { font-size: var(--t-small); }
-.cq-text p { font-family: var(--f-display); font-weight: 400; font-variation-settings: "opsz" 100; font-size: var(--t-statement); line-height: 1.15; max-width: 46ch; text-indent: -.42em; }
+.cq-text p { font-family: var(--f-display); font-weight: 400; font-variation-settings: "opsz" 100; font-size: var(--t-statement); line-height: 1.15; max-width: 46ch; }
+/* Lo que buscaría lograr: metas en palabras, no cifras */
+.case-metrics.is-goals { align-items: start; }
+.case-metrics.is-goals > div { flex-direction: column; justify-content: flex-start; gap: 10px; }
+.cg-title { grid-column: 1 / -1; font-weight: 600; }
+.cg-goal { font-family: var(--f-display); font-weight: 400; font-variation-settings: "opsz" 100; font-size: var(--t-statement); line-height: 1.1; }
 .cq-text p div { text-indent: 0; }
 /* Antes / después */
 .ba { grid-column: 1 / -1; margin-top: clamp(56px, 8vh, 96px); }
@@ -687,6 +692,8 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
 .foot-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 96px; font-size: var(--t-small); color: var(--soft); }
 .foot-legal a { color: var(--alba); text-decoration: underline; text-underline-offset: .2em; }
+.foot-legal-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.foot-note { margin-top: 72px; max-width: 70ch; font-size: var(--t-small); color: var(--soft); }
 
 /* ---------------------------------------------------------------------
    Responsivo
@@ -1288,7 +1295,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <span class="brand-word">Umbral</span>
   </a>
   <nav class="nav-links" aria-label="Principal">
-    <a href="#casos" data-navlink="casos">Casos</a>
+    <a href="#casos" data-navlink="casos">Ejemplos</a>
     <a href="#metodo" data-navlink="metodo">Método</a>
     <a href="#estudio" data-navlink="estudio">Estudio</a>
     <a href="#inversion" data-navlink="inversion">Inversión</a>
@@ -1302,7 +1309,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
 <div class="menu" id="menu" data-menu>
   <ol>
     <li><a class="menu-link" href="#metamorfosis">Metamorfosis</a></li>
-    <li><a class="menu-link" href="#casos">Casos</a></li>
+    <li><a class="menu-link" href="#casos">Ejemplos</a></li>
     <li><a class="menu-link" href="#metodo">Método</a></li>
     <li><a class="menu-link" href="#estudio">Estudio</a></li>
     <li><a class="menu-link" href="#inversion">Inversión</a></li>
@@ -1362,7 +1369,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
       </h1>
       <p class="hero-lede" data-hero-in>Hay webs que existen y webs que se recuerdan. Umbral es un estudio colombiano que diseña las segundas, para cualquier oficio.</p>
       <div class="hero-ctas" data-hero-in>
-        <a class="btn" href="#casos">Ver casos de éxito<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#casos">Ver ejemplos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="hero-link link-u" href="#inversion">Cotizar mi web</a>
       </div>
     </div>
@@ -1436,7 +1443,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
 
         <div class="meta-stage" data-stage>
           <div class="bw" aria-hidden="true" data-ui>
-            <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg><use href="#i-lock"/></svg><span data-cafe-url>cumbrecafe.com.co/index.html</span></span></div>
+            <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg><use href="#i-lock"/></svg><span data-cafe-url>cumbrecafe.example/index.html</span></span></div>
             <div class="bw-screen" inert>
               <div class="cafe" data-cafe>
                 <div class="cf-nav">
@@ -1559,7 +1566,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <div class="trades-body">
       <div class="trades-stage" aria-hidden="true">
         <div class="tl-frame" data-ui>
-          <div class="tl-bar"><i></i><i></i><i></i><span class="tl-url" data-tl-url>dermalia.co</span></div>
+          <div class="tl-bar"><i></i><i></i><i></i><span class="tl-url" data-tl-url>dermalia.example</span></div>
           <div class="tl-site" data-tl-site>
             <div class="tl-nav"><b data-tl-brand>Dermalia</b><span>Servicios</span><span>Nosotros</span><span class="tl-cta" data-tl-cta>Agendar valoración</span></div>
             <div class="tl-copy"><p class="tl-head" data-tl-head></p><p class="tl-sub" data-tl-sub></p><span class="tl-btn" data-tl-btn></span></div>
@@ -1581,13 +1588,13 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
   <section class="cases chapter" id="casos" data-chapter="casos" aria-labelledby="cases-title">
     <div class="work on-alba" data-ink="#0C0E13" data-bg="#EAE8E3">
       <div class="work-grid">
-        <a class="wtile w-wide wt-1" href="#caso-dermalia" data-reveal><span class="wtile-pic" style="--tile:#E3EAE5"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1100&q=70&auto=format&fit=crop" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><span class="wcap"><b>Dermalia</b><span>Salud, Medellín · 2025</span></span></a>
-        <div class="work-head"><h2 class="heading" id="cases-title">Seis casos.</h2><p>Cada caso tiene su propio color. Debajo de cada testimonio puedes comparar su web de antes con la de ahora.</p></div>
-        <a class="wtile w-tall wt-2" href="#caso-velasquez" data-reveal><span class="wtile-pic" style="--tile:#2B0C12"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Velásquez &amp; Arango</b><span>Legal, Bogotá · 2025</span></span></a>
-        <a class="wtile w-tall wt-3" href="#caso-selva" data-reveal><span class="wtile-pic" style="--tile:#0E2219"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Selva Viva Spa</b><span>Bienestar, Cali · 2024</span></span></a>
-        <a class="wtile w-tall wt-4" href="#caso-altamar" data-reveal><span class="wtile-pic" style="--tile:#E9DECA"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Altamar</b><span>Inmobiliaria, Cartagena · 2025</span></span></a>
-        <a class="wtile w-tall wt-5" href="#caso-manglar" data-reveal><span class="wtile-pic" style="--tile:#17110E"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Manglar</b><span>Gastronomía, Cali · 2024</span></span></a>
-        <a class="wtile w-wide wt-6" href="#caso-bambu" data-reveal><span class="wtile-pic" style="--tile:#CDE7E0"><img src="https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=1100&q=70&auto=format&fit=crop" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><span class="wcap"><b>Casa Bambú</b><span>Turismo, Minca · 2025</span></span></a>
+        <a class="wtile w-wide wt-1" href="#caso-dermalia" data-reveal><span class="wtile-pic" style="--tile:#E3EAE5"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1100&q=70&auto=format&fit=crop" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><span class="wcap"><b>Dermalia</b><span>Ejemplo · Salud</span></span></a>
+        <div class="work-head"><h2 class="heading" id="cases-title">Seis ejemplos.</h2><p>Seis negocios con marca ficticia para que veas cómo sería tu web. En cada uno comparas una web típica del sector con la que haríamos. Y esta misma página es el séptimo ejemplo: así de lejos puede llegar la tuya.</p></div>
+        <a class="wtile w-tall wt-2" href="#caso-velasquez" data-reveal><span class="wtile-pic" style="--tile:#2B0C12"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Velásquez &amp; Arango</b><span>Ejemplo · Legal</span></span></a>
+        <a class="wtile w-tall wt-3" href="#caso-selva" data-reveal><span class="wtile-pic" style="--tile:#0E2219"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Selva Viva Spa</b><span>Ejemplo · Bienestar</span></span></a>
+        <a class="wtile w-tall wt-4" href="#caso-altamar" data-reveal><span class="wtile-pic" style="--tile:#E9DECA"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Altamar</b><span>Ejemplo · Inmobiliaria</span></span></a>
+        <a class="wtile w-tall wt-5" href="#caso-manglar" data-reveal><span class="wtile-pic" style="--tile:#17110E"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="875" loading="lazy" decoding="async"></span><span class="wcap"><b>Manglar</b><span>Ejemplo · Gastronomía</span></span></a>
+        <a class="wtile w-wide wt-6" href="#caso-bambu" data-reveal><span class="wtile-pic" style="--tile:#CDE7E0"><img src="https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=1100&q=70&auto=format&fit=crop" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><span class="wcap"><b>Casa Bambú</b><span>Ejemplo · Turismo</span></span></a>
       </div>
     </div>
 
@@ -1595,31 +1602,32 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-dermalia" id="caso-dermalia" data-ink="#16231E" data-bg="#E3EAE5" aria-labelledby="c1-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c1-name" data-chars>Dermalia</h3>
-        <p class="case-kind" data-reveal>Clínica dermatológica y estética en Medellín, con nueve especialistas. Proyecto de 2025.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: una clínica dermatológica y estética en Medellín.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> Su web era una plantilla de 2018: fotos de banco, un formulario que nadie respondía y ninguna señal de confianza para tratamientos de alto valor.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Una identidad clínica y editorial, un mapa del rostro para explorar tratamientos por zona y una agenda conectada a WhatsApp que confirma la cita en minutos. Con dirección de arte, SEO local y movimiento.</p>
+          <p data-reveal><strong>El punto de partida.</strong> La web típica del sector: una plantilla con fotos de banco, un formulario que nadie responde y ninguna señal de confianza para tratamientos de alto valor.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Una identidad clínica y editorial, un mapa del rostro para explorar tratamientos por zona y una agenda conectada a WhatsApp que confirma la cita en minutos. Con dirección de arte, SEO local y movimiento.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Citas agendadas en línea</dt><dd data-count="186" data-decimals="0" data-prefix="+" data-suffix=" %">+186 %</dd></div>
-          <div><dt>Llamadas solo para pedir información</dt><dd data-count="62" data-decimals="0" data-prefix="−" data-suffix=" %">−62 %</dd></div>
-          <div><dt>Tiempo de carga en celular</dt><dd data-count="1.1" data-decimals="1" data-prefix="" data-suffix=" s">1,1 s</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Más citas en línea</p><p>La agenda por WhatsApp quita pasos entre la visita y la cita.</p></div>
+          <div><p class="cg-goal">Menos llamadas para preguntar</p><p>Cada tratamiento explicado en la web, con su zona y su proceso.</p></div>
+          <div><p class="cg-goal">Rápida en el celular</p><p>Imágenes optimizadas y solo el movimiento que suma.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Dra. Mariana Restrepo</b><span>Directora médica, Dermalia</span></figcaption>
-          <blockquote class="cq-text"><p>“Los pacientes llegan diciendo: «Vi su página y supe que eran ustedes». Juan José entendió que en estética la confianza también se diseña.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>En estética la confianza también se diseña: cada tratamiento se explica sobre el rostro, sin letra pequeña.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>dermaliaclinica.com.co/inicio.html</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#2a7ab8">
-                <div class="old-top"><span>Tel: (604) 444 0000  |  info@dermaliaclinica.com.co</span><span>Síguenos: f  t  in</span></div>
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>dermaliaclinica.example/inicio.html</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#2a7ab8">
+                <div class="old-top"><span>Tel: (604) 000 0000  |  info@dermaliaclinica.example</span><span>Síguenos: f  t  in</span></div>
                 <div class="old-nav"><span class="old-logo">DERMALIA</span><span class="old-menu"><span>Inicio</span><span>Nosotros</span><span>Servicios</span><span>Galería</span><span>Contacto</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>Bienvenidos a Dermalia</h5><p>Su mejor opción en salud y belleza</p><span class="old-btn">Leer más</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Misión</b><p>Brindar servicios de calidad con excelencia y calidez humana.</p></div><div><i class="old-ico"></i><b>Visión</b><p>Ser líderes en el sector salud a nivel regional.</p></div><div><i class="old-ico"></i><b>Valores</b><p>Responsabilidad, respeto, honestidad y compromiso.</p></div></div>
                 <div class="old-foot">© 2018 Dermalia. Todos los derechos reservados.</div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>dermalia.co</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>dermalia.example</span></div><div class="bw-screen" inert>
               <div class="ms af-derm">
                 <div class="ad-nav"><span class="ad-logo">Dermalia</span><span class="ad-links"><span>Tratamientos</span><span>Especialistas</span><span>Resultados</span><span>Blog</span></span><span class="ad-cta">Agendar valoración</span></div>
                 <div class="ad-hero">
@@ -1645,7 +1653,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Dermalia antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> Plantilla de 2018, foto de banco y formulario sin respuesta. Cargaba en 5,2 s.</p><p><b>Después.</b> Identidad clínica-editorial, mapa de tratamientos por zona y agenda por WhatsApp. Carga en 1,1 s.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> Plantilla, foto de banco y formulario sin respuesta.</p><p><b>Después, nuestra propuesta.</b> Identidad clínica y editorial, mapa de tratamientos por zona y agenda por WhatsApp.</p></div>
         </div>
       </div>
     </article>
@@ -1654,32 +1662,33 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-velasquez" id="caso-velasquez" data-ink="#F4E8DF" data-bg="#2B0C12" aria-labelledby="c2-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c2-name" data-chars>Velásquez &amp; Arango</h3>
-        <p class="case-kind" data-reveal>Firma de abogados corporativos en Bogotá, con treinta años de trayectoria. Proyecto de 2025.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: una firma de abogados corporativos en Bogotá.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> Tres décadas de prestigio y una web que parecía hecha ayer. Los clientes corporativos los descartaban antes de la primera reunión.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Una identidad sobria y editorial, áreas de práctica contadas como casos reales con scrollytelling, perfiles de socios y la web completa en inglés.</p>
+          <p data-reveal><strong>El punto de partida.</strong> Una firma con años de prestigio y una web que no lo demuestra: la balanza de siempre y frases que podría decir cualquiera.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Una identidad sobria y editorial, áreas de práctica contadas como relatos con scrollytelling, perfiles de socios y la web completa en inglés.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Clientes corporativos nuevos en el primer trimestre</dt><dd data-count="3" data-decimals="0" data-prefix="+" data-suffix="">+3</dd></div>
-          <div><dt>Tiempo promedio en la página</dt><dd data-count="2.7" data-decimals="1" data-prefix="×" data-suffix="">×2,7</dd></div>
-          <div><dt>Visitas desde fuera de Colombia</dt><dd data-count="41" data-decimals="0" data-prefix="" data-suffix=" %">41 %</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Confianza antes de la primera reunión</p><p>La web muestra cómo trabaja la firma, no solo lo que dice.</p></div>
+          <div><p class="cg-goal">Clientes de fuera de Colombia</p><p>Versión completa en inglés, pensada para quien no habla español.</p></div>
+          <div><p class="cg-goal">Una carta de presentación</p><p>Una web que da gusto enviar junto con cada propuesta.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Andrés Velásquez</b><span>Socio fundador, Velásquez &amp; Arango</span></figcaption>
-          <blockquote class="cq-text"><p>“Teníamos treinta años de prestigio y una web que no lo demostraba. Hoy la enviamos con cada propuesta: es nuestra mejor carta de presentación.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>El prestigio de una firma no se dice: se demuestra en cómo cuenta su trabajo.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>velasquezyarangoabogados.com/index.php</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#8b1a1a">
-                <div class="old-top"><span>PBX: (601) 555 1234  |  contacto@velasquezyarangoabogados.com</span><span>Lunes a viernes 8:00 a 5:00</span></div>
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>velasquezyarangoabogados.example/index.php</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#8b1a1a">
+                <div class="old-top"><span>PBX: (601) 000 0000  |  contacto@velasquezyarangoabogados.example</span><span>Lunes a viernes 8:00 a 5:00</span></div>
                 <div class="old-nav"><span class="old-logo">VELASQUEZ &amp; ARANGO ABOGADOS</span><span class="old-menu"><span>Inicio</span><span>Quiénes somos</span><span>Servicios</span><span>Contacto</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>Abogados Asociados</h5><p>Profesionalismo, ética y compromiso</p><span class="old-btn">Contáctenos</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Derecho civil</b><p>Asesoría jurídica integral para personas y empresas.</p></div><div><i class="old-ico"></i><b>Derecho laboral</b><p>Defendemos sus derechos con profesionalismo.</p></div><div><i class="old-ico"></i><b>Derecho comercial</b><p>Soluciones legales a la medida de su empresa.</p></div></div>
                 <div class="old-foot">© 2016 Velásquez &amp; Arango Abogados Asociados.</div>
                 <div class="old-cookie">Este sitio web utiliza cookies para mejorar su experiencia de navegación. <span>Aceptar</span></div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>velasquezarango.com</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>velasquezarango.example</span></div><div class="bw-screen" inert>
               <div class="ms af-va">
                 <div class="va-nav"><span class="va-logo"><b>V&amp;A</b>Velásquez &amp; Arango</span><span class="va-links"><span>Práctica</span><span>Socios</span><span>Casos</span><span>Publicaciones</span><span class="va-lang">ES · EN</span></span><span class="va-cta">Agendar consulta</span></div>
                 <div class="va-hero">
@@ -1706,7 +1715,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Velásquez y Arango antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> La balanza de siempre, «Profesionalismo, ética y compromiso» y un aviso de cookies tapándolo todo.</p><p><b>Después.</b> Tipografía de firma centenaria, áreas de práctica contadas como relatos y versión en inglés.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> La balanza de siempre, «Profesionalismo, ética y compromiso» y un aviso de cookies tapándolo todo.</p><p><b>Después, nuestra propuesta.</b> Tipografía de firma con historia, áreas de práctica contadas como relatos y versión en inglés.</p></div>
         </div>
       </div>
     </article>
@@ -1715,31 +1724,32 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-selva" id="caso-selva" data-ink="#E7F0E3" data-bg="#0E2219" aria-labelledby="c3-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c3-name" data-chars>Selva Viva Spa</h3>
-        <p class="case-kind" data-reveal>Spa de naturaleza en Pance, a veinte minutos de Cali. Proyecto de 2024.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: un spa de naturaleza en Pance, a las afueras de Cali.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> Reservaban por Instagram, con cuarenta mensajes de ida y vuelta por cita. La web solo mostraba una lista de precios en PDF.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Una experiencia sensorial con video del río y sonido opcional, rituales presentados como viajes, bonos de regalo y una reserva con pago anticipado en tres toques.</p>
+          <p data-reveal><strong>El punto de partida.</strong> Las reservas llegan por Instagram, con decenas de mensajes de ida y vuelta por cita, y la web solo muestra una lista de precios en PDF.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Una experiencia sensorial con video del río y sonido opcional, rituales presentados como viajes, bonos de regalo y una reserva con pago anticipado en tres toques.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Reservas que ya llegan pagadas</dt><dd data-count="71" data-decimals="0" data-prefix="" data-suffix=" %">71 %</dd></div>
-          <div><dt>Mensajes necesarios para agendar</dt><dd data-count="80" data-decimals="0" data-prefix="−" data-suffix=" %">−80 %</dd></div>
-          <div><dt>Valor promedio por reserva</dt><dd data-count="54" data-decimals="0" data-prefix="+" data-suffix=" %">+54 %</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Reservas que llegan pagadas</p><p>Pago anticipado al reservar, sin perseguir a nadie por chat.</p></div>
+          <div><p class="cg-goal">Menos mensajes para agendar</p><p>Horarios y precios claros en la web, no en el inbox.</p></div>
+          <div><p class="cg-goal">Bonos de regalo</p><p>Una línea de venta nueva que funciona sola.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Luisa Fernanda Ocampo</b><span>Fundadora, Selva Viva Spa</span></figcaption>
-          <blockquote class="cq-text"><p>“Antes vivía pegada al celular respondiendo precios. Ahora la página vende por mí, y lo hace con el mismo cuidado con el que atendemos.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>Un spa no vende masajes: vende el momento en que bajas el ritmo. La web tiene que darlo desde la primera pantalla.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>spaselvaviva.blogspot.com</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#3a9d23">
-                <div class="old-top"><span>Cel: 300 000 0000  |  spaselvaviva@hotmail.com</span><span>Síguenos en Instagram</span></div>
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>spaselvaviva.example</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#3a9d23">
+                <div class="old-top"><span>Cel: 300 000 0000  |  reservas@spaselvaviva.example</span><span>Síguenos en Instagram</span></div>
                 <div class="old-nav"><span class="old-logo">SPA SELVA VIVA</span><span class="old-menu"><span>Inicio</span><span>Servicios</span><span>Precios</span><span>Contacto</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>Relájate con nosotros</h5><p>El mejor spa de la ciudad</p><span class="old-btn">Ver precios (PDF)</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Masajes</b><p>Masajes relajantes y terapéuticos para toda la familia.</p></div><div><i class="old-ico"></i><b>Faciales</b><p>Tratamientos faciales con productos de calidad.</p></div><div><i class="old-ico"></i><b>Paquetes</b><p>Pregunte por nuestros paquetes y promociones.</p></div></div>
                 <div class="old-foot">© 2019 Spa Selva Viva — Desarrollado con Blogger</div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>selvaviva.co</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>selvaviva.example</span></div><div class="bw-screen" inert>
               <div class="ms af-selva">
                 <img class="sv-bg" src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async">
                 <div class="sv-shade"></div>
@@ -1766,7 +1776,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Selva Viva Spa antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> Toalla blanca, «Relájate con nosotros» y la lista de precios en PDF.</p><p><b>Después.</b> El río a pantalla completa, sonido de selva opcional y la reserva con pago en la primera pantalla.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> Toalla blanca, «Relájate con nosotros» y la lista de precios en PDF.</p><p><b>Después, nuestra propuesta.</b> El río a pantalla completa, sonido de selva opcional y la reserva con pago en la primera pantalla.</p></div>
         </div>
       </div>
     </article>
@@ -1775,32 +1785,33 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-altamar" id="caso-altamar" data-ink="#0D2137" data-bg="#E9DECA" aria-labelledby="c4-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c4-name" data-chars>Altamar</h3>
-        <p class="case-kind" data-reveal>Proyecto residencial de lujo frente al mar, en Bocagrande, Cartagena. Proyecto de 2025.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: un proyecto residencial frente al mar en Bocagrande, Cartagena.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> Vendían apartamentos de más de dos mil millones de pesos con un sitio de plantilla y fotos tomadas con el celular.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Un recorrido 3D por cada planta, una galería cinematográfica, una calculadora de renta vacacional y un formulario que filtra compradores calificados antes de llamar.</p>
+          <p data-reveal><strong>El punto de partida.</strong> Apartamentos de alto valor vendidos con un sitio de plantilla, fotos tomadas con el celular y un botón de «Cotizar» que abre un correo.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Un recorrido 3D por cada planta, una galería cinematográfica, una calculadora de renta vacacional y un formulario que filtra compradores calificados antes de llamar.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Unidades vendidas con primer contacto en la web</dt><dd data-count="14" data-decimals="0" data-prefix="" data-suffix="">14</dd></div>
-          <div><dt>Contactos calificados por mes</dt><dd data-count="4" data-decimals="0" data-prefix="×" data-suffix="">×4</dd></div>
-          <div><dt>Visitas desde EE. UU. y España</dt><dd data-count="38" data-decimals="0" data-prefix="" data-suffix=" %">38 %</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Compradores que llegan informados</p><p>Recorrido 3D y planos antes de la primera visita.</p></div>
+          <div><p class="cg-goal">Contactos mejor calificados</p><p>El formulario pregunta presupuesto y plazos antes de llamar.</p></div>
+          <div><p class="cg-goal">Compradores en el exterior</p><p>Inglés, precios en dólares y todo lo necesario para decidir a distancia.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Camilo Herrera</b><span>Director comercial, Altamar Residences</span></figcaption>
-          <blockquote class="cq-text"><p>“El recorrido 3D hizo lo que ningún folleto logró: compradores en Miami separaron unidades sin haber pisado Cartagena.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>Quien compra frente al mar compra una vista. La web tiene que mostrarla antes que el folleto.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>proyectoaltamar.wordpress.com</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#1f3b73">
-                <div class="old-top"><span>Sala de ventas: (605) 666 0000</span><span>ventas@proyectoaltamar.com</span></div>
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>proyectoaltamar.example</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#1f3b73">
+                <div class="old-top"><span>Sala de ventas: (605) 000 0000</span><span>ventas@proyectoaltamar.example</span></div>
                 <div class="old-nav"><span class="old-logo">PROYECTO ALTAMAR</span><span class="old-menu"><span>Inicio</span><span>El proyecto</span><span>Galería</span><span>Ubicación</span><span>Cotizar</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>Apartamentos en venta</h5><p>Excelente ubicación en Cartagena</p><span class="old-btn">Cotizar</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Ubicación</b><p>Cerca de todo lo que necesita.</p></div><div><i class="old-ico"></i><b>Acabados</b><p>Acabados de primera calidad.</p></div><div><i class="old-ico"></i><b>Financiación</b><p>Facilidades de pago con entidades bancarias.</p></div></div>
                 <div class="old-foot">© 2020 Proyecto Altamar. Imágenes de referencia.</div>
                 <div class="old-cookie">Este sitio web utiliza cookies para mejorar su experiencia de navegación. <span>Aceptar</span></div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>altamar.com.co</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>altamar.example</span></div><div class="bw-screen" inert>
               <div class="ms af-alt">
                 <div class="al-nav"><span class="al-logo">ALTAMAR</span><span class="al-links"><span>Residencias</span><span>Recorrido 3D</span><span>Ubicación</span><span>Inversión</span><span>EN</span></span><span class="al-cta">Agendar visita privada</span></div>
                 <div class="al-main">
@@ -1820,7 +1831,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Altamar antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> Una casa de banco de imágenes y un botón de «Cotizar» que abría un correo.</p><p><b>Después.</b> Vista real desde el piso 21, plano en 3D y rentabilidad estimada a la vista.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> Una casa de banco de imágenes y un botón de «Cotizar» que abre un correo.</p><p><b>Después, nuestra propuesta.</b> La vista desde un piso alto, plano en 3D y rentabilidad estimada a la vista.</p></div>
         </div>
       </div>
     </article>
@@ -1829,31 +1840,32 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-manglar" id="caso-manglar" data-ink="#F6EADB" data-bg="#17110E" aria-labelledby="c5-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c5-name" data-chars>Manglar</h3>
-        <p class="case-kind" data-reveal>Restaurante de cocina de autor del Pacífico colombiano, en Cali. Proyecto de 2024.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: un restaurante de cocina del Pacífico colombiano en Cali.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> La carta estaba en PDF, no había reservas en línea y las fotos no le hacían justicia a una cocina premiada.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Una carta interactiva que cuenta el origen de cada ingrediente, reservas con disponibilidad en vivo, fotografía dirigida y un cotizador para eventos privados.</p>
+          <p data-reveal><strong>El punto de partida.</strong> La carta en PDF, sin reservas en línea y con fotos que no le hacen justicia a la cocina.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Una carta interactiva que cuenta el origen de cada ingrediente, reservas con disponibilidad en vivo, fotografía dirigida y un cotizador para eventos privados.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Reservas de fin de semana</dt><dd data-count="128" data-decimals="0" data-prefix="+" data-suffix=" %">+128 %</dd></div>
-          <div><dt>Eventos privados cotizados</dt><dd data-count="3" data-decimals="0" data-prefix="×" data-suffix="">×3</dd></div>
-          <div><dt>Valor promedio por evento</dt><dd data-count="31" data-decimals="0" data-prefix="+" data-suffix=" %">+31 %</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Más reservas de fin de semana</p><p>Mesas disponibles en vivo y reserva en un toque.</p></div>
+          <div><p class="cg-goal">Eventos privados</p><p>Un cotizador que responde antes de que el cliente busque otro sitio.</p></div>
+          <div><p class="cg-goal">Platos que se piden por su nombre</p><p>Cada plato con su historia en la carta.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Yesenia Mosquera</b><span>Chef y propietaria, Manglar</span></figcaption>
-          <blockquote class="cq-text"><p>“La gente llega pidiendo los platos por su nombre porque leyó su historia en la web. Eso no tiene precio para una cocina de autor.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>En una cocina de autor cada plato tiene una historia. La carta debería contarla antes de que llegues a la mesa.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>restaurantemanglar.com/home</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#e67e22">
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>restaurantemanglar.example/home</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#e67e22">
                 <div class="old-top"><span>Domicilios: 300 000 0000</span><span>Abierto todos los días</span></div>
                 <div class="old-nav"><span class="old-logo">Restaurante Manglar</span><span class="old-menu"><span>Inicio</span><span>Menú</span><span>Galería</span><span>Contacto</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>La mejor comida de Cali</h5><p>Comida de mar y mucho más</p><span class="old-btn">Ver menú (PDF)</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Almuerzos</b><p>Almuerzos ejecutivos de lunes a viernes.</p></div><div><i class="old-ico"></i><b>Eventos</b><p>Celebre con nosotros sus fechas especiales.</p></div><div><i class="old-ico"></i><b>Domicilios</b><p>Llevamos su pedido hasta la puerta de su casa.</p></div></div>
                 <div class="old-foot">© 2017 Restaurante Manglar. Todos los derechos reservados.</div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>manglar.co</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>manglar.example</span></div><div class="bw-screen" inert>
               <div class="ms af-man">
                 <div class="mg-nav"><span class="mg-logo">MANGLAR</span><span class="mg-links"><span>Carta</span><span>Historias</span><span>Eventos</span><span>Reservas</span></span><span class="mg-cta">Reservar mesa</span></div>
                 <div class="mg-main">
@@ -1872,7 +1884,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Manglar antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> «La mejor comida de Cali», la foto de una terraza ajena y el menú en PDF.</p><p><b>Después.</b> Fuego, mar y manglar: platos con historia, mesas disponibles en vivo y reserva en un toque.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> «La mejor comida de Cali», la foto de una terraza ajena y el menú en PDF.</p><p><b>Después, nuestra propuesta.</b> Fuego, mar y manglar: platos con historia, mesas disponibles en vivo y reserva en un toque.</p></div>
         </div>
       </div>
     </article>
@@ -1881,31 +1893,32 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     <article class="case w-bambu" id="caso-bambu" data-ink="#0B2B32" data-bg="#CDE7E0" aria-labelledby="c6-name">
       <div class="case-grid">
         <h3 class="display case-name" id="c6-name" data-chars>Casa Bambú</h3>
-        <p class="case-kind" data-reveal>Hostal boutique de ocho habitaciones en Minca, Sierra Nevada de Santa Marta. Proyecto de 2025.</p>
+        <p class="case-kind" data-reveal>Ejemplo con marca ficticia: un hostal boutique en Minca, Sierra Nevada de Santa Marta.</p>
         <div class="case-text">
-          <p data-reveal><strong>El reto.</strong> Dependían en un 90 % de plataformas de reservas y pagaban hasta 18 % de comisión por cada noche vendida.</p>
-          <p data-reveal><strong>Lo que hicimos.</strong> Un motor de reservas directo con mejor precio garantizado, la web en español, inglés y alemán, y una escena ilustrada que muestra la Sierra antes de llegar.</p>
+          <p data-reveal><strong>El punto de partida.</strong> Casi todas las reservas llegan por plataformas que cobran comisión por cada noche vendida.</p>
+          <p data-reveal><strong>Lo que haríamos.</strong> Un motor de reservas directo, la web en español, inglés y alemán, y una escena ilustrada que muestra la Sierra antes de llegar.</p>
         </div>
-        <dl class="case-metrics">
-          <div><dt>Reservas directas (antes eran el 10 %)</dt><dd data-count="46" data-decimals="0" data-prefix="" data-suffix=" %">46 %</dd></div>
-          <div><dt>Idiomas, con SEO en cada uno</dt><dd data-count="3" data-decimals="0" data-prefix="" data-suffix="">3</dd></div>
-          <div><dt>Ahorro en comisiones en una temporada, en pesos</dt><dd data-count="38" data-decimals="0" data-prefix="$" data-suffix=" M">$38 M</dd></div>
-        </dl>
+        <div class="case-metrics is-goals" data-reveal>
+          <p class="cg-title">Lo que buscaría lograr</p>
+          <div><p class="cg-goal">Más reservas directas</p><p>Reservar en la propia web es más fácil que en la plataforma.</p></div>
+          <div><p class="cg-goal">Menos comisiones</p><p>Cada reserva directa es una noche sin intermediario.</p></div>
+          <div><p class="cg-goal">Huéspedes de todo el mundo</p><p>Tres idiomas, con SEO en cada uno.</p></div>
+        </div>
         <figure class="case-quote" data-reveal>
-          <figcaption class="cq-name"><b>Tomás Gil</b><span>Cofundador, Casa Bambú</span></figcaption>
-          <blockquote class="cq-text"><p>“Recuperamos la relación con nuestros huéspedes. Ahora nos encuentran, nos reservan y nos escriben directo, en su idioma.”</p></blockquote>
+          <figcaption class="cq-name"><b>La idea</b><span>Así pensaríamos esta web</span></figcaption>
+          <div class="cq-text"><p>Un hostal en la Sierra no compite en precio: compite en lo que se siente al llegar. La web tiene que contarlo en el idioma de quien viaja.</p></div>
         </figure>
         <div class="ba" data-ba>
-          <div class="ba-bar"><h4>Su web, antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
+          <div class="ba-bar"><h4>Así se vería: antes y después</h4><div class="ba-tabs" role="group" aria-label="Vista de la comparación"><button type="button" data-ba-set="100" aria-pressed="false">Antes</button><button type="button" data-ba-set="50" aria-pressed="true">Comparar</button><button type="button" data-ba-set="0" aria-pressed="false">Después</button></div></div>
           <div class="ba-frame" data-cursor="Arrastra">
-            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>hostalcasabambu.webnode.com.co</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#16a085">
-                <div class="old-top"><span>WhatsApp: 300 000 0000</span><span>hostalcasabambu@gmail.com</span></div>
+            <div class="ba-layer ba-before"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><span class="warn">No seguro</span>hostalcasabambu.example</span></div><div class="bw-screen" inert><div class="ms old" style="--oc:#16a085">
+                <div class="old-top"><span>WhatsApp: 300 000 0000</span><span>reservas@hostalcasabambu.example</span></div>
                 <div class="old-nav"><span class="old-logo">HOSTAL CASA BAMBU</span><span class="old-menu"><span>Inicio</span><span>Habitaciones</span><span>Tarifas</span><span>Contacto</span></span></div>
                 <div class="old-hero"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=65&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h5>Hostal Casa Bambú</h5><p>Hospedaje en Minca, Magdalena</p><span class="old-btn">Reservar en otra plataforma</span></div><span class="old-arrow l">‹</span><span class="old-arrow r">›</span><span class="old-dots"><i class="on"></i><i></i><i></i></span></div>
                 <div class="old-cols"><div><i class="old-ico"></i><b>Habitaciones</b><p>Habitaciones cómodas con baño privado.</p></div><div><i class="old-ico"></i><b>Desayuno</b><p>Desayuno incluido en todas las tarifas.</p></div><div><i class="old-ico"></i><b>Tours</b><p>Pregunte por nuestros tours a cascadas.</p></div></div>
                 <div class="old-foot">© 2018 Hostal Casa Bambú — Creado con Webnode</div>
               </div></div></div></div>
-            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>casabambu.co</span></div><div class="bw-screen" inert>
+            <div class="ba-layer ba-after"><div class="bw" aria-hidden="true" data-ui><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><svg class="ok"><use href="#i-lock"/></svg>casabambu.example</span></div><div class="bw-screen" inert>
               <div class="ms af-bam">
                 <div class="cb-nav"><span class="cb-logo"><i class="cb-sun"></i>casa bambú</span><span class="cb-links"><span>Habitaciones</span><span>Experiencias</span><span>Cómo llegar</span><span class="cb-lang"><b>ES</b> · EN · DE</span></span><span class="cb-cta">Reservar directo −10 %</span></div>
                 <div class="cb-main">
@@ -1929,7 +1942,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deslizar para comparar la web de Casa Bambú antes y después">
             <span class="ba-ring" aria-hidden="true"></span>
           </div>
-          <div class="ba-captions"><p><b>Antes.</b> Un botón que mandaba a otra plataforma (con comisión) y textos solo en español.</p><p><b>Después.</b> Selva, mar y reserva directa con 10 % de descuento, en tres idiomas.</p></div>
+          <div class="ba-captions"><p><b>Antes, una web típica.</b> Un botón que manda a otra plataforma, con comisión, y textos solo en español.</p><p><b>Después, nuestra propuesta.</b> Selva, mar y reserva directa, en tres idiomas.</p></div>
         </div>
       </div>
     </article>
@@ -1967,7 +1980,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
           <div><dt>Base</dt><dd>Colombia</dd></div>
           <div><dt>Hora local</dt><dd class="tnum" data-clock>--:--</dd></div>
           <div><dt>Idiomas</dt><dd>Español e inglés</dd></div>
-          <div><dt>Respuesta</dt><dd>En menos de 24 horas</dd></div>
+          <div><dt>Respuesta</dt><dd>En días hábiles</dd></div>
         </dl>
       </div>
       <div class="letter">
@@ -2029,14 +2042,14 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
             <label><input type="radio" name="q-cur" value="EUR"><span>EUR</span></label>
           </div>
         </div>
-        <p class="q-total" aria-live="polite"><span data-total>$ 0</span><small data-cur-note>En pesos colombianos, sin IVA</small></p>
+        <p class="q-total" aria-live="polite"><span data-total>$ 0</span><small data-cur-note>En pesos colombianos, antes de impuestos</small></p>
         <div class="q-meta">
           <div><b data-weeks>—</b><span>Entrega estimada</span></div>
           <div><b data-maint>$ 390.000</b><span>Plan mensual opcional</span></div>
         </div>
         <ul class="q-lines" data-lines></ul>
         <a class="btn" href="#" data-quote-send target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar esta cotización</a>
-        <p class="q-note">Te respondemos el mismo día con una propuesta formal: 50 % para iniciar y 50 % al lanzar.</p>
+        <p class="q-note">Es un rango orientativo, no una oferta. El valor final, con impuestos, va en la propuesta formal por escrito. Forma de pago habitual: 50 % para iniciar y 50 % al lanzar.</p>
       </div>
     </div>
   </section>
@@ -2065,13 +2078,13 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
       <figure class="contact-pic" data-reveal><img src="assets/umbral/puerta-noche.jpg" alt="La puerta del estudio de noche, con la luz encendida y alguien trabajando adentro." width="2048" height="2048" loading="lazy" decoding="async"></figure>
       <div class="contact-copy">
         <h2 class="heading" id="contact-title" data-split>La puerta está abierta.</h2>
-        <p class="contact-sentence" data-reveal>Cuéntanos de tu negocio y en menos de 24 horas te respondemos con ideas concretas, no con un mensaje automático.</p>
+        <p class="contact-sentence" data-reveal>Cuéntanos de tu negocio y te respondemos con ideas concretas, no con un mensaje automático.</p>
         <div class="contact-actions" data-reveal>
           <a class="btn" href="#" data-wa="0"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-wa-text="0">+57 304 247 1020</span></a>
           <a class="btn btn-alba" href="#" data-wa="1"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-wa-text="1">+57 301 201 0068</span></a>
           <a class="link-u contact-mail" href="#" data-mail data-mail-text>fuerzaminima@gmail.com</a>
         </div>
-        <p class="contact-hours" data-reveal>Colombia. Lunes a viernes, de 8:00 a. m. a 6:00 p. m. Respondemos el mismo día.</p>
+        <p class="contact-hours" data-reveal>Colombia. Atendemos de lunes a viernes, de 8:00 a. m. a 6:00 p. m.</p>
       </div>
     </div>
   </section>
@@ -2087,11 +2100,12 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
       <span>Colombia</span>
     </div>
     <div class="foot-links">
-      <div><h2 class="sr-only">Estudio</h2><ul><li><a href="#casos">Casos</a></li><li><a href="#metodo">Método</a></li><li><a href="#estudio">Fundador</a></li><li><a href="#inversion">Inversión</a></li></ul></div>
+      <div><h2 class="sr-only">Estudio</h2><ul><li><a href="#casos">Ejemplos</a></li><li><a href="#metodo">Método</a></li><li><a href="#estudio">Fundador</a></li><li><a href="#inversion">Inversión</a></li></ul></div>
       <div data-social-col><h2 class="sr-only">Redes</h2><ul><li><a href="#" data-social="instagram">Instagram</a></li><li><a href="#" data-social="linkedin">LinkedIn</a></li><li><a href="#" data-social="behance">Behance</a></li></ul></div>
     </div>
   </div>
-  <div class="foot-legal"><span>© <span data-year>2026</span> Umbral. Fundado por Juan José Posada. Hecho en Colombia, sin plantillas.</span><a href="#inicio">Volver al inicio</a></div>
+  <p class="foot-note">Los negocios de la sección Ejemplos y de Oficios son marcas ficticias creadas para mostrar cómo trabajamos; no son clientes reales. Las imágenes son ilustrativas: algunas generadas con inteligencia artificial y otras de Unsplash.</p>
+  <div class="foot-legal"><span>© <span data-year>2026</span> Umbral, estudio de Juan José Posada. Hecho en Colombia, sin plantillas.</span><span class="foot-legal-links"><a href="privacidad.html">Tratamiento de datos</a><a href="aviso-legal.html">Aviso legal</a><a href="#inicio">Volver al inicio</a></span></div>
 </footer>
 
 <!-- WhatsApp siempre a mano -->
@@ -2132,9 +2146,9 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
   /* ─── Monedas: los precios se escriben en pesos y se convierten con una tasa de referencia ───
      Tasas del 19 de octubre de 2026 (open.er-api.com). Actualízalas cuando cambien. */
   const MONEDAS = {
-    COP: { tasa: 1, simbolo: '$', paso: 100000, pasoItem: 10000, nota: 'En pesos colombianos, sin IVA' },
-    USD: { tasa: 3174, simbolo: 'US$', paso: 50, pasoItem: 10, nota: 'En dólares, con tasa de referencia, sin impuestos' },
-    EUR: { tasa: 3563, simbolo: '€', paso: 50, pasoItem: 10, nota: 'En euros, con tasa de referencia, sin impuestos' },
+    COP: { tasa: 1, simbolo: '$', paso: 100000, pasoItem: 10000, nota: 'En pesos colombianos, antes de impuestos' },
+    USD: { tasa: 3174, simbolo: 'US$', paso: 50, pasoItem: 10, nota: 'En dólares, con tasa de referencia, antes de impuestos' },
+    EUR: { tasa: 3563, simbolo: '€', paso: 50, pasoItem: 10, nota: 'En euros, con tasa de referencia, antes de impuestos' },
   };
 
   /* ─── Precios del cotizador (pesos colombianos). Ajústalos a tu tarifa ─── */
@@ -2184,22 +2198,22 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
   /* Oficios: cómo se vería una web de cada uno (marcas de ejemplo, tipografía y color propios) */
   const U = (id) => `https://images.unsplash.com/photo-${id}?w=900&q=70&auto=format&fit=crop`;
   const LOOKS = [
-    { b: 'Dermalia', u: 'dermalia.co', f: '"Italiana", serif', h: ['Piel sana,', 'sin misterios.'], s: 'Dermatología con evidencia, en Medellín.', cta: 'Agendar valoración', bg: '#E3EAE5', fg: '#16231E', ac: '#3E7A65', on: '#FFFFFF', img: U('1570172619644-dfd03ed5d881') },
-    { b: 'Ortiz Odontología', u: 'ortizodontologia.co', f: '"Fraunces", serif', fs: 'italic', fw: 400, h: ['Sonríe sin', 'pedir permiso.'], s: 'Diseño de sonrisa con plan de pagos.', cta: 'Simular mi sonrisa', bg: '#F3F0E8', fg: '#14243A', ac: '#2F6FDE', on: '#FFFFFF', img: 'assets/umbral/oficios/odontologia.jpg' },
-    { b: 'Velásquez & Arango', u: 'velasquezarango.co', f: '"Libre Caslon Display", serif', h: ['Treinta años', 'ganando juicios.'], s: 'Litigio civil y comercial en Bogotá.', cta: 'Agendar consulta', bg: '#2B0C12', fg: '#EFE6DE', ac: '#D9B08A', on: '#2B0C12', img: U('1521587760476-6c12a4b040da') },
-    { b: 'Selva Viva', u: 'selvaviva.co', f: '"Fraunces", serif', fs: 'italic', fw: 300, h: ['Respira.', 'Aquí no hay prisa.'], s: 'Rituales de bienestar a 40 minutos de Cali.', cta: 'Reservar ritual', bg: '#0E2219', fg: '#E8EFE6', ac: '#C8DD8F', on: '#0E2219', img: U('1432405972618-c60b0225b8f9') },
-    { b: 'Altamar', u: 'altamar.co', f: '"Bodoni Moda", serif', h: ['Vivir frente', 'al Caribe.'], s: 'Apartamentos en Cartagena, entrega 2027.', cta: 'Recorrer en 3D', bg: '#E9DECA', fg: '#0D2137', ac: '#1F5C8B', on: '#FFFFFF', img: U('1540541338287-41700207dee6') },
-    { b: 'Manglar', u: 'manglar.co', f: '"Bricolage Grotesque", sans-serif', fw: 800, tt: 'uppercase', h: ['Fuego y', 'manglar.'], s: 'Cocina del Pacífico en Cali.', cta: 'Reservar mesa', bg: '#17110E', fg: '#F6EADB', ac: '#EE6B35', on: '#17110E', img: U('1534939561126-855b8675edd7') },
-    { b: 'Casa Bambú', u: 'casabambu.co', f: '"Young Serif", serif', h: ['Entre la selva', 'y el mar.'], s: 'Hostal en Minca, Sierra Nevada.', cta: 'Reservar directo', bg: '#CDE7E0', fg: '#0B2B32', ac: '#16816E', on: '#FFFFFF', img: U('1440342359743-84fcb8c21f21') },
-    { b: 'Obra Andina', u: 'obraandina.co', f: '"Bricolage Grotesque", sans-serif', fw: 700, h: ['Obras que', 'se sostienen.'], s: 'Construcción y diseño en Antioquia.', cta: 'Ver proyectos', bg: '#DAD5CC', fg: '#1C1C1A', ac: '#C2410C', on: '#FFFFFF', img: 'assets/umbral/oficios/construccion.jpg' },
-    { b: 'Cumbre', u: 'cumbre.co', f: '"Gloock", serif', h: ['Café de altura,', 'tostado el martes.'], s: 'Lotes de Pitalito, Huila, cada mes.', cta: 'Suscribirme', bg: '#24160F', fg: '#F1E4D0', ac: '#D88A4A', on: '#24160F', img: 'assets/umbral/oficios/cafe.jpg' },
-    { b: 'Instituto Ceiba', u: 'ceiba.edu.co', f: '"Bodoni Moda", serif', fw: 500, h: ['Aprende con', 'quien sabe.'], s: 'Programas técnicos con inscripción en línea.', cta: 'Comparar programas', bg: '#F5F0E3', fg: '#1D2B4F', ac: '#E0A526', on: '#1D2B4F', img: 'assets/umbral/oficios/educacion.jpg' },
-    { b: 'Pulso', u: 'pulso.fit', f: '"Bricolage Grotesque", sans-serif', fw: 800, tt: 'uppercase', h: ['Entrena hoy,', 'no el lunes.'], s: 'Clases en vivo desde las 5 a. m.', cta: 'Ver horarios', bg: '#111111', fg: '#F2F2F2', ac: '#D4FF3F', on: '#111111', img: 'assets/umbral/oficios/gimnasio.jpg' },
-    { b: 'Lirio', u: 'lirio.co', f: '"Italiana", serif', h: ['Nueva colección,', 'viernes 8 p. m.'], s: 'Hecho en Medellín, en tirajes cortos.', cta: 'Avísame', bg: '#EFE7E1', fg: '#241A17', ac: '#9C3D2E', on: '#FFFFFF', img: 'assets/umbral/oficios/moda.jpg' },
-    { b: 'Nodo', u: 'nodo.dev', f: '"Gloock", serif', h: ['Tu producto,', 'explicado en vivo.'], s: 'Software de inventarios para pymes.', cta: 'Probar la demo', bg: '#0C0E13', fg: '#EAE8E3', ac: '#7DD3FC', on: '#0C0E13', img: 'assets/umbral/oficios/tecnologia.jpg' },
-    { b: 'Hacienda Arrayanes', u: 'arrayanes.co', f: '"Bodoni Moda", serif', fs: 'italic', h: ['Tu fecha,', 'contada como cine.'], s: 'Bodas y eventos en el Oriente antioqueño.', cta: 'Ver fechas libres', bg: '#F5EFE6', fg: '#3A2A22', ac: '#B08D57', on: '#FFFFFF', img: 'assets/umbral/oficios/eventos.jpg' },
-    { b: 'Huellas', u: 'huellasvet.co', f: '"Young Serif", serif', h: ['Urgencias', 'las 24 horas.'], s: 'Clínica veterinaria en Envigado.', cta: 'Agendar cita', bg: '#FFF4E0', fg: '#20352B', ac: '#E2683C', on: '#FFFFFF', img: 'assets/umbral/oficios/veterinaria.jpg' },
-    { b: 'Fundación Semilla', u: 'semilla.org', f: '"Libre Caslon Display", serif', h: ['Cada aporte', 'tiene un nombre.'], s: 'Becas para jóvenes del Cauca.', cta: 'Donar ahora', bg: '#1C2B24', fg: '#EEF3EC', ac: '#F2C14E', on: '#1C2B24', img: 'assets/umbral/oficios/fundacion.jpg' },
+    { b: 'Dermalia', u: 'dermalia.example', f: '"Italiana", serif', h: ['Piel sana,', 'sin misterios.'], s: 'Dermatología con evidencia, en Medellín.', cta: 'Agendar valoración', bg: '#E3EAE5', fg: '#16231E', ac: '#3E7A65', on: '#FFFFFF', img: U('1570172619644-dfd03ed5d881') },
+    { b: 'Ortiz Odontología', u: 'ortizodontologia.example', f: '"Fraunces", serif', fs: 'italic', fw: 400, h: ['Sonríe sin', 'pedir permiso.'], s: 'Diseño de sonrisa con plan de pagos.', cta: 'Simular mi sonrisa', bg: '#F3F0E8', fg: '#14243A', ac: '#2F6FDE', on: '#FFFFFF', img: 'assets/umbral/oficios/odontologia.jpg' },
+    { b: 'Velásquez & Arango', u: 'velasquezarango.example', f: '"Libre Caslon Display", serif', h: ['Treinta años', 'ganando juicios.'], s: 'Litigio civil y comercial en Bogotá.', cta: 'Agendar consulta', bg: '#2B0C12', fg: '#EFE6DE', ac: '#D9B08A', on: '#2B0C12', img: U('1521587760476-6c12a4b040da') },
+    { b: 'Selva Viva', u: 'selvaviva.example', f: '"Fraunces", serif', fs: 'italic', fw: 300, h: ['Respira.', 'Aquí no hay prisa.'], s: 'Rituales de bienestar a 40 minutos de Cali.', cta: 'Reservar ritual', bg: '#0E2219', fg: '#E8EFE6', ac: '#C8DD8F', on: '#0E2219', img: U('1432405972618-c60b0225b8f9') },
+    { b: 'Altamar', u: 'altamar.example', f: '"Bodoni Moda", serif', h: ['Vivir frente', 'al Caribe.'], s: 'Apartamentos en Cartagena, entrega 2027.', cta: 'Recorrer en 3D', bg: '#E9DECA', fg: '#0D2137', ac: '#1F5C8B', on: '#FFFFFF', img: U('1540541338287-41700207dee6') },
+    { b: 'Manglar', u: 'manglar.example', f: '"Bricolage Grotesque", sans-serif', fw: 800, tt: 'uppercase', h: ['Fuego y', 'manglar.'], s: 'Cocina del Pacífico en Cali.', cta: 'Reservar mesa', bg: '#17110E', fg: '#F6EADB', ac: '#EE6B35', on: '#17110E', img: U('1534939561126-855b8675edd7') },
+    { b: 'Casa Bambú', u: 'casabambu.example', f: '"Young Serif", serif', h: ['Entre la selva', 'y el mar.'], s: 'Hostal en Minca, Sierra Nevada.', cta: 'Reservar directo', bg: '#CDE7E0', fg: '#0B2B32', ac: '#16816E', on: '#FFFFFF', img: U('1440342359743-84fcb8c21f21') },
+    { b: 'Obra Andina', u: 'obraandina.example', f: '"Bricolage Grotesque", sans-serif', fw: 700, h: ['Obras que', 'se sostienen.'], s: 'Construcción y diseño en Antioquia.', cta: 'Ver proyectos', bg: '#DAD5CC', fg: '#1C1C1A', ac: '#C2410C', on: '#FFFFFF', img: 'assets/umbral/oficios/construccion.jpg' },
+    { b: 'Cumbre', u: 'cumbre.example', f: '"Gloock", serif', h: ['Café de altura,', 'tostado el martes.'], s: 'Lotes de Pitalito, Huila, cada mes.', cta: 'Suscribirme', bg: '#24160F', fg: '#F1E4D0', ac: '#D88A4A', on: '#24160F', img: 'assets/umbral/oficios/cafe.jpg' },
+    { b: 'Instituto Ceiba', u: 'ceiba.example', f: '"Bodoni Moda", serif', fw: 500, h: ['Aprende con', 'quien sabe.'], s: 'Programas técnicos con inscripción en línea.', cta: 'Comparar programas', bg: '#F5F0E3', fg: '#1D2B4F', ac: '#E0A526', on: '#1D2B4F', img: 'assets/umbral/oficios/educacion.jpg' },
+    { b: 'Pulso', u: 'pulso.example', f: '"Bricolage Grotesque", sans-serif', fw: 800, tt: 'uppercase', h: ['Entrena hoy,', 'no el lunes.'], s: 'Clases en vivo desde las 5 a. m.', cta: 'Ver horarios', bg: '#111111', fg: '#F2F2F2', ac: '#D4FF3F', on: '#111111', img: 'assets/umbral/oficios/gimnasio.jpg' },
+    { b: 'Lirio', u: 'lirio.example', f: '"Italiana", serif', h: ['Nueva colección,', 'viernes 8 p. m.'], s: 'Hecho en Medellín, en tirajes cortos.', cta: 'Avísame', bg: '#EFE7E1', fg: '#241A17', ac: '#9C3D2E', on: '#FFFFFF', img: 'assets/umbral/oficios/moda.jpg' },
+    { b: 'Nodo', u: 'nodo.example', f: '"Gloock", serif', h: ['Tu producto,', 'explicado en vivo.'], s: 'Software de inventarios para pymes.', cta: 'Probar la demo', bg: '#0C0E13', fg: '#EAE8E3', ac: '#7DD3FC', on: '#0C0E13', img: 'assets/umbral/oficios/tecnologia.jpg' },
+    { b: 'Hacienda Arrayanes', u: 'arrayanes.example', f: '"Bodoni Moda", serif', fs: 'italic', h: ['Tu fecha,', 'contada como cine.'], s: 'Bodas y eventos en el Oriente antioqueño.', cta: 'Ver fechas libres', bg: '#F5EFE6', fg: '#3A2A22', ac: '#B08D57', on: '#FFFFFF', img: 'assets/umbral/oficios/eventos.jpg' },
+    { b: 'Huellas', u: 'huellasvet.example', f: '"Young Serif", serif', h: ['Urgencias', 'las 24 horas.'], s: 'Clínica veterinaria en Envigado.', cta: 'Agendar cita', bg: '#FFF4E0', fg: '#20352B', ac: '#E2683C', on: '#FFFFFF', img: 'assets/umbral/oficios/veterinaria.jpg' },
+    { b: 'Fundación Semilla', u: 'semilla.example', f: '"Libre Caslon Display", serif', h: ['Cada aporte', 'tiene un nombre.'], s: 'Becas para jóvenes del Cauca.', cta: 'Donar ahora', bg: '#1C2B24', fg: '#EEF3EC', ac: '#F2C14E', on: '#1C2B24', img: 'assets/umbral/oficios/fundacion.jpg' },
   ];
 
   /* ─── Utilidades ─── */
@@ -2732,7 +2746,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
       ticks.forEach((t, i) => { t.classList.toggle('is-done', i <= s); t.classList.toggle('is-now', i === s); if (i === s) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
       const [k, a, b] = INS[s];
       ins.innerHTML = `<code class="ins-k">${esc(k)}</code>${a ? `<del><code>${esc(a)}</code></del><span aria-hidden="true">→</span>` : ''}<ins><code>${esc(b)}</code></ins>`;
-      url.textContent = s >= 2 ? 'cumbre.co' : 'cumbrecafe.com.co/index.html';
+      url.textContent = s >= 2 ? 'cumbre.example' : 'cumbrecafe.example/index.html';
       const good = s >= 8;
       score.classList.toggle('is-good', good);
       if (cur === -1 || (cur >= 8) !== good) setScore(good ? 99 : 38);
@@ -2897,7 +2911,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
       site.classList.toggle('no-pic', !l.img);
       head.innerHTML = l.h.map((t) => `<span class="tl-ln"><span>${esc(t)}</span></span>`).join('');
       brand.textContent = l.b; sub.textContent = l.s; cta.textContent = l.cta; btn.textContent = l.cta;
-      url.textContent = l.u; cap.textContent = `Ejemplo para ${NICHOS[i].n.toLowerCase()}.`;
+      url.textContent = l.u; cap.textContent = `Ejemplo con marca ficticia para ${NICHOS[i].n.toLowerCase()}.`;
       $$('img', pic).forEach((im) => im.classList.toggle('is-on', +im.dataset.pic === i));
       trs.forEach((tr, k) => tr.classList.toggle('is-on', k === i));
     };
@@ -2946,7 +2960,14 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
     if ('IntersectionObserver' in window) {
       if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; show(); }).observe(hero);
       else pastHero = true;
-      if (contact) new IntersectionObserver(([e]) => { inContact = e.isIntersecting; show(); }, { threshold: 0.25 }).observe(contact);
+      // También se aparta en el pie, para no tapar los enlaces legales
+      const quiet = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) quiet.add(e.target); else quiet.delete(e.target); });
+        inContact = quiet.size > 0;
+        show();
+      }, { threshold: 0.1 });
+      [contact, $('.foot')].filter(Boolean).forEach((el) => io.observe(el));
     } else { pastHero = true; show(); }
   }
 
@@ -3052,7 +3073,7 @@ input[type="range"].slider::-moz-range-thumb { width: 28px; height: 28px; border
   function initTrades() {
     const body = $('[data-trades]');
     if (!body) return;
-    body.innerHTML = NICHOS.map((x, i) => `<tr data-look="${i}"><th scope="row">${esc(x.n)}</th><td>${esc(x.idea)}</td><td>${x.c ? `<a href="${x.c[0]}">${x.c[0] === '#metamorfosis' ? 'Ver demo' : 'Ver caso'}</a>` : ''}</td></tr>`).join('');
+    body.innerHTML = NICHOS.map((x, i) => `<tr data-look="${i}"><th scope="row">${esc(x.n)}</th><td>${esc(x.idea)}</td><td>${x.c ? `<a href="${x.c[0]}">${x.c[0] === '#metamorfosis' ? 'Ver demo' : 'Ver ejemplo'}</a>` : ''}</td></tr>`).join('');
   }
 
   /* =====================================================================
